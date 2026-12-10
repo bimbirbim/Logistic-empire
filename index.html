@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logistické impérium</title>
+  <meta name="description" content="Logistická hra – vžij sa do rolí zamestnancov celého dodávateľského reťazca.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== HLAVNÉ MENU ===== -->
+  <div id="menu" class="screen">
+    <!-- dekorácia: logistický terminál – vrstvy (mesto v hmle, hala, kontajnerový dvor, portálový žeriav, regál, kamión) -->
+    <div class="menu-scene" aria-hidden="true">
+      <svg viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="sc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8edf2" stop-opacity="0"/><stop offset="1" stop-color="#dfe6ed"/></linearGradient>
+          <linearGradient id="sc-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#d9e0e7"/></linearGradient>
+          <linearGradient id="sc-road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d636b"/><stop offset="1" stop-color="#454a51"/></linearGradient>
+          <linearGradient id="sc-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c79400"/><stop offset=".5" stop-color="#f2b705"/><stop offset="1" stop-color="#b98a00"/></linearGradient>
+          <linearGradient id="sc-cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5f9a"/><stop offset="1" stop-color="#173a63"/></linearGradient>
+          <linearGradient id="sc-trailer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe5ec"/></linearGradient>
+          <pattern id="sc-rib" width="6" height="10" patternUnits="userSpaceOnUse"><rect width="6" height="10" fill="none"/><rect width="2" height="10" fill="#000" opacity=".14"/></pattern>
+          <pattern id="sc-clad" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="3" height="10" fill="#8fa0b2" opacity=".18"/></pattern>
+          <pattern id="sc-shutter" width="10" height="6" patternUnits="userSpaceOnUse"><rect width="10" height="6" fill="#9aa6b3"/><rect y="4" width="10" height="2" fill="#7d8a98"/></pattern>
+          <pattern id="sc-hz" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#f2b705"/><rect width="7" height="14" fill="#1f2a37"/></pattern>
+          <g id="sc-wheel"><circle r="13" fill="#1b1f24"/><circle r="8.5" fill="#3a4048"/><circle r="6" fill="#c9d3de"/><g stroke="#7d8896" stroke-width="1.6"><line x1="0" y1="-6" x2="0" y2="6"/><line x1="-5.2" y1="-3" x2="5.2" y2="3"/><line x1="-5.2" y1="3" x2="5.2" y2="-3"/></g><circle r="2.2" fill="#6b7684"/><g fill="#6b7684"><circle cx="0" cy="-4" r=".9"/><circle cx="3.8" cy="-1.2" r=".9"/><circle cx="2.4" cy="3.2" r=".9"/><circle cx="-2.4" cy="3.2" r=".9"/><circle cx="-3.8" cy="-1.2" r=".9"/></g></g>
+          <g id="sc-cont"><rect width="120" height="34" rx="1.5"/><rect width="120" height="34" fill="url(#sc-rib)"/><rect width="120" height="3" fill="#000" opacity=".2"/><rect y="31" width="120" height="3" fill="#000" opacity=".25"/><rect x="2" y="3" width="4" height="28" fill="#000" opacity=".18"/><rect x="114" y="3" width="4" height="28" fill="#000" opacity=".18"/></g>
+        </defs>
+        <rect width="1600" height="260" fill="url(#sc-sky)"/>
+
+        <!-- mesto v hmle -->
+        <g fill="#cdd6df" opacity=".75">
+          <rect x="20" y="120" width="70" height="110"/><rect x="95" y="95" width="46" height="135"/><rect x="146" y="132" width="60" height="98"/>
+          <rect x="1270" y="108" width="56" height="122"/><rect x="1330" y="80" width="40" height="150"/><rect x="1376" y="126" width="80" height="104"/><rect x="1462" y="100" width="52" height="130"/><rect x="1520" y="136" width="80" height="94"/>
+          <rect x="1345" y="64" width="4" height="18"/><rect x="108" y="80" width="3" height="16"/>
+        </g>
+        <g fill="#e3e9ee" opacity=".9">
+          <rect x="103" y="104" width="6" height="5"/><rect x="117" y="104" width="6" height="5"/><rect x="103" y="116" width="6" height="5"/><rect x="117" y="128" width="6" height="5"/>
+          <rect x="1338" y="92" width="6" height="5"/><rect x="1352" y="92" width="6" height="5"/><rect x="1338" y="104" width="6" height="5"/><rect x="1352" y="116" width="6" height="5"/>
+          <rect x="1470" y="112" width="6" height="5"/><rect x="1484" y="112" width="6" height="5"/><rect x="1498" y="124" width="6" height="5"/>
+        </g>
+
+        <!-- distribučná hala s rampami -->
+        <g transform="translate(0,96)">
+          <path d="M0 26 L210 6 L420 26 V134 H0 Z" fill="url(#sc-wall)"/>
+          <path d="M0 26 L210 6 L420 26 V134 H0 Z" fill="url(#sc-clad)"/>
+          <path d="M-6 28 L210 4 L426 28" fill="none" stroke="#173a63" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="150" y="30" width="120" height="22" rx="3" fill="#173a63"/>
+          <text x="210" y="46" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#fff" letter-spacing="3">LOGISTIKA</text>
+          <g fill="#bfe0f5" stroke="#8fa0b2" stroke-width="1"><rect x="30" y="40" width="70" height="10"/><rect x="320" y="40" width="70" height="10"/></g>
+          <g>
+            <rect x="24" y="70" width="70" height="64" fill="url(#sc-shutter)"/><rect x="120" y="70" width="70" height="64" fill="url(#sc-shutter)"/>
+            <rect x="230" y="70" width="70" height="64" fill="url(#sc-shutter)"/><rect x="326" y="70" width="70" height="64" fill="url(#sc-shutter)"/>
+          </g>
+          <g fill="#2b3138"><rect x="18" y="64" width="82" height="6"/><rect x="114" y="64" width="82" height="6"/><rect x="224" y="64" width="82" height="6"/><rect x="320" y="64" width="82" height="6"/></g>
+          <g font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7ee2a8">
+            <rect x="48" y="54" width="22" height="9" fill="#1f2a37"/><text x="52" y="62">D1</text>
+            <rect x="144" y="54" width="22" height="9" fill="#1f2a37"/><text x="148" y="62">D2</text>
+            <rect x="254" y="54" width="22" height="9" fill="#1f2a37"/><text x="258" y="62">D3</text>
+            <rect x="350" y="54" width="22" height="9" fill="#1f2a37"/><text x="354" y="62">D4</text>
+          </g>
+          <rect x="0" y="126" width="420" height="8" fill="url(#sc-hz)"/>
+        </g>
+
+        <!-- kontajnerový dvor -->
+        <g transform="translate(440,128)">
+          <use href="#sc-cont" y="68" fill="#c4473c"/><use href="#sc-cont" x="122" y="68" fill="#23528a"/><use href="#sc-cont" x="244" y="68" fill="#1a9a66"/>
+          <use href="#sc-cont" x="61" y="34" fill="#e07b1f"/><use href="#sc-cont" x="183" y="34" fill="#6d50c9"/>
+          <use href="#sc-cont" x="122" y="0" fill="#8a96a4"/>
+          <g font-family="Segoe UI, sans-serif" font-size="9" font-weight="800" fill="#fff" opacity=".85">
+            <text x="10" y="90">LGEU 402318</text><text x="132" y="90">SKLU 771904</text><text x="254" y="90">TRIU 530217</text><text x="71" y="56">MSKU 118640</text><text x="132" y="22">CSQU 640512</text>
+          </g>
+        </g>
+
+        <!-- portálový žeriav (priehradová konštrukcia) -->
+        <g transform="translate(700,18)">
+          <rect x="0" y="40" width="12" height="190" fill="url(#sc-steel)"/><rect x="190" y="40" width="12" height="190" fill="url(#sc-steel)"/>
+          <g stroke="#b98a00" stroke-width="2.5" fill="none">
+            <path d="M0 60 L12 90 L0 120 L12 150 L0 180 L12 210"/><path d="M190 60 L202 90 L190 120 L202 150 L190 180 L202 210"/>
+          </g>
+          <rect x="-24" y="22" width="250" height="20" fill="url(#sc-hz)"/>
+          <rect x="-24" y="22" width="250" height="20" fill="none" stroke="#1f2a37" stroke-width="2"/>
+          <rect x="-24" y="42" width="250" height="5" fill="#1f2a37" opacity=".35"/>
+          <g transform="translate(78,10)">
+            <rect width="46" height="22" rx="3" fill="#f07c1b"/><rect y="16" width="46" height="6" fill="#b4520a"/>
+            <rect x="6" y="4" width="14" height="8" rx="1" fill="#bfe0f5"/>
+            <circle cx="10" cy="0" r="4" fill="#1f2a37"/><circle cx="36" cy="0" r="4" fill="#1f2a37"/>
+          </g>
+          <g stroke="#5f6f84" stroke-width="1.6"><line x1="95" y1="32" x2="95" y2="96"/><line x1="107" y1="32" x2="107" y2="96"/></g>
+          <rect x="84" y="94" width="34" height="8" rx="2" fill="#e0a800"/>
+          <g transform="translate(62,102)">
+            <rect width="78" height="28" fill="#23528a"/><rect width="78" height="28" fill="url(#sc-rib)"/><rect y="25" width="78" height="3" fill="#000" opacity=".25"/>
+          </g>
+          <rect x="-8" y="222" width="28" height="8" fill="#5f6f84"/><rect x="182" y="222" width="28" height="8" fill="#5f6f84"/>
+        </g>
+
+        <!-- regál s paletami -->
+        <g transform="translate(1000,122)">
+          <rect x="0" y="0" width="6" height="108" fill="#23528a"/><rect x="128" y="0" width="6" height="108" fill="#23528a"/><rect x="64" y="0" width="5" height="108" fill="#23528a"/>
+          <g fill="#f07c1b"><rect x="0" y="36" width="134" height="6"/><rect x="0" y="76" width="134" height="6"/><rect x="0" y="0" width="134" height="5"/></g>
+          <g>
+            <rect x="10" y="12" width="24" height="24" fill="#c99a5e"/><rect x="36" y="16" width="22" height="20" fill="#d9b26a"/><rect x="74" y="10" width="46" height="26" fill="#c99a5e"/>
+            <rect x="10" y="52" width="48" height="24" fill="#b98a52"/><rect x="74" y="54" width="22" height="22" fill="#c99a5e"/><rect x="98" y="50" width="24" height="26" fill="#d9b26a"/>
+            <rect x="10" y="90" width="24" height="18" fill="#c99a5e"/><rect x="74" y="88" width="48" height="20" fill="#b98a52"/>
+          </g>
+          <g fill="#fff" opacity=".45"><rect x="20" y="12" width="4" height="24"/><rect x="95" y="10" width="4" height="26"/><rect x="32" y="52" width="4" height="24"/><rect x="95" y="88" width="4" height="20"/></g>
+          <g fill="#fff"><rect x="40" y="22" width="12" height="7"/><rect x="80" y="60" width="11" height="7"/><rect x="104" y="58" width="12" height="7"/></g>
+        </g>
+
+        <!-- vysokozdvižný vozík pri regáli -->
+        <g transform="translate(1160,186)">
+          <rect x="0" y="10" width="42" height="26" rx="4" fill="#f2b705"/><rect x="6" y="-6" width="24" height="18" fill="none" stroke="#1f2a37" stroke-width="3"/>
+          <rect x="42" y="-24" width="5" height="60" fill="#3a4048"/><rect x="46" y="30" width="26" height="4" fill="#3a4048"/>
+          <rect x="50" y="10" width="22" height="20" fill="#c99a5e"/><rect x="58" y="10" width="4" height="20" fill="#fff" opacity=".45"/>
+          <use href="#sc-wheel" x="10" y="38" transform="scale(1)"/><use href="#sc-wheel" x="34" y="38"/>
+        </g>
+
+        <!-- cesta: obrubník, asfalt, krajné a prerušovaná čiara -->
+        <rect y="226" width="1600" height="5" fill="#b4bcc5"/>
+        <rect y="231" width="1600" height="29" fill="url(#sc-road)"/>
+        <rect y="233" width="1600" height="1.5" fill="#f4f6f8" opacity=".8"/>
+        <line x1="0" y1="246" x2="1600" y2="246" stroke="#f5c84c" stroke-width="2.5" stroke-dasharray="34 26"/>
+
+        <!-- kamión s návesom (pohybuje sa) -->
+        <g class="truck-move">
+          <g transform="translate(0,150)">
+            <ellipse cx="128" cy="91" rx="140" ry="5" fill="#000" opacity=".18"/>
+            <!-- náves -->
+            <rect x="0" y="0" width="196" height="70" rx="3" fill="url(#sc-trailer)" stroke="#aeb9c5" stroke-width="1.5"/>
+            <g stroke="#cfd7e0" stroke-width="1"><line x1="28" y1="2" x2="28" y2="68"/><line x1="56" y1="2" x2="56" y2="68"/><line x1="84" y1="2" x2="84" y2="68"/><line x1="112" y1="2" x2="112" y2="68"/><line x1="140" y1="2" x2="140" y2="68"/><line x1="168" y1="2" x2="168" y2="68"/></g>
+            <rect x="0" y="44" width="196" height="9" fill="#f07c1b"/>
+            <rect x="0" y="53" width="196" height="3" fill="#173a63"/>
+            <text x="98" y="32" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="900" fill="#173a63" letter-spacing="2">CARGO LOGISTICS</text>
+            <rect x="4" y="70" width="190" height="6" fill="#2b3138"/>
+            <rect x="20" y="74" width="34" height="5" fill="#6b7684"/>
+            <!-- ťahač -->
+            <path d="M204 16 H236 Q252 16 256 34 L262 58 V76 H204 Z" fill="url(#sc-cab)"/>
+            <path d="M232 22 H240 Q248 22 251 36 L253 44 H232 Z" fill="#bfe0ff"/>
+            <path d="M234 24 L246 24" stroke="#fff" stroke-width="2" opacity=".6"/>
+            <rect x="208" y="22" width="18" height="22" rx="2" fill="#bfe0ff" opacity=".85"/>
+            <rect x="204" y="52" width="58" height="4" fill="#f07c1b"/>
+            <rect x="256" y="62" width="8" height="5" fill="#ffe08a"/>
+            <rect x="198" y="8" width="5" height="34" rx="2" fill="#9aa5b2"/>
+            <rect x="224" y="58" width="22" height="8" rx="2" fill="#5f6f84"/>
+            <rect x="196" y="68" width="12" height="8" fill="#2b3138"/>
+            <!-- kolesá -->
+            <g transform="translate(28,80)"><g class="wheel-spin"><use href="#sc-wheel"/></g></g><g transform="translate(56,80)"><g class="wheel-spin"><use href="#sc-wheel"/></g></g><g transform="translate(170,80)"><g class="wheel-spin"><use href="#sc-wheel"/></g></g><g transform="translate(214,80)"><g class="wheel-spin"><use href="#sc-wheel"/></g></g><g transform="translate(244,80)"><g class="wheel-spin"><use href="#sc-wheel"/></g></g>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <!-- okrúhle tlačidlo s rekordmi -->
+    <button class="records-btn" data-act="records" title="Rekordy" data-i18n="records">Rekordy</button>
+    <!-- výber jazyka (SK / RU / EN) -->
+    <div id="menu-lang" class="menu-lang"></div>
+    <div class="menu-inner">
+      <header class="hero">
+        <div class="hero-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="20" width="30" height="22" rx="2" fill="#fff"/><rect x="6" y="34" width="30" height="4" fill="#f07c1b"/><path d="M38 26h10l7 9v7H38z" fill="#fff"/><path d="M41 29h6l4 6h-10z" fill="#9fd0f2"/><circle cx="16" cy="45" r="5" fill="#1f2a37" stroke="#fff" stroke-width="2"/><circle cx="46" cy="45" r="5" fill="#1f2a37" stroke="#fff" stroke-width="2"/><path d="M4 54h56" stroke="#f2b705" stroke-width="3" stroke-dasharray="6 4"/></svg></div>
+        <h1 data-i18n="title">Logistické impérium</h1>
+        <p data-i18n="tagline">Počas jednej pracovnej zmeny zastaneš všetky roly v dodávateľskom reťazci – vodiča, operátora výroby, skladníka aj kuriéra. Stihneš všetko včas?</p>
+        <div class="chain">
+          <span class="c-sup" data-i18n="ch1">🚛 Dovoz surovín</span><i>→</i><span class="c-fac" data-i18n="ch2">⚙️ Výroba</span><i>→</i><span class="c-fac" data-i18n="chQc">🔍 Kontrola kvality</span><i>→</i><span class="c-fac" data-i18n="ch3">📦 Nakládka</span><i>→</i><span class="c-wh" data-i18n="ch4">🚚 Preprava do skladu</span><i>→</i><span class="c-wh" data-i18n="ch5">🏷️ Vychystávanie</span><i>→</i><span class="c-st" data-i18n="ch6">🚐 Rozvoz</span>
+        </div>
+      </header>
+
+      <!-- hlavné menu -->
+      <nav id="menu-main" class="main-menu">
+        <div class="play-wrap">
+          <button class="mm-btn primary" data-act="play" data-i18n="play">▶ Hrať</button>
+          <div id="play-info" class="play-info"></div>
+        </div>
+        <button class="mm-btn" data-act="saves" data-i18n="saves">💾 Uložené hry</button>
+        <button class="mm-btn" data-act="settings" data-i18n="settings">⚙️ Nastavenia</button>
+        <button class="mm-btn" data-act="faq" data-i18n="faq">FAQ</button>
+        <button class="mm-btn danger" data-act="quit" data-i18n="quit">⏻ Ukončiť hru</button>
+      </nav>
+
+      <!-- výber scenára (nová hra) -->
+      <section id="menu-scenarios" class="hidden">
+        <div class="sc-head"><button class="btn" data-act="menu-back" data-i18n="back">← Späť</button><h2 data-i18n="newHead">Nová hra – vyber si scenár</h2></div>
+        <div id="scenario-list" class="scenario-list"></div>
+      </section>
+
+      <!-- obrazovka po ukončení hry -->
+      <section id="menu-bye" class="bye hidden">
+        <div class="bye-icon">👋</div>
+        <h2 data-i18n="byeHead">Ďakujeme za hru!</h2>
+        <p class="muted" data-i18n="byeText">Rozohraná hra je uložená. Teraz môžeš zavrieť kartu prehliadača.</p>
+        <button class="btn" data-act="menu-back" data-i18n="backMenu">← Späť do menu</button>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== HRA – DISPEČING ===== -->
+  <div id="game" class="screen hidden">
+    <header class="topbar">
+      <div class="brand"><b data-i18n="title">Logistické impérium</b><span id="brand-sc"></span></div>
+      <div id="kpis" class="kpis"></div>
+      <div class="controls">
+        <button id="btn-pause" class="btn ctrl wide-btn" data-act="pause" title="Menu pauzy (Esc / medzerník)">⏸ Pauza</button>
+        <button class="btn ctrl" data-act="help" title="Pomoc">❓</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside id="left" class="panel side"></aside>
+
+      <section class="panel map-panel">
+        <div class="panel-title">
+          <span data-i18n="mapTitle">🗺️ Dispečing – logistická sieť</span>
+          <div class="legend">
+            <span data-i18n="lgSup"><i class="lg sup"></i>dodávateľ</span>
+            <span data-i18n="lgFac"><i class="lg fac"></i>továreň</span>
+            <span data-i18n="lgWh"><i class="lg wh"></i>sklad</span>
+            <span data-i18n="lgSt"><i class="lg st"></i>odberateľ</span>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <svg id="map" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid meet"></svg>
+          <div id="tutorial" class="tutorial hidden"></div>
+          <div id="toasts" class="toasts"></div>
+        </div>
+      </section>
+
+      <aside class="panel side right">
+        <div class="panel-title"><span data-i18n="tasks">📋 Úlohy</span><span id="tasks-count" class="chip blue">0</span></div>
+        <div id="tasks" class="tasks"></div>
+      </aside>
+
+      <section class="panel bottom">
+        <div class="log">
+          <div class="panel-title"><span data-i18n="log">📰 Denník udalostí</span></div>
+          <div id="log-list" class="log-list"></div>
+        </div>
+        <div class="chart-box">
+          <div class="panel-title"><span data-i18n="chart">💰 Vývoj hotovosti</span></div>
+          <canvas id="chart"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== MINI-HRA (celá obrazovka) ===== -->
+  <div id="mg" class="mg hidden"></div>
+
+  <!-- ===== MODÁLNE OKNO ===== -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <header class="modal-head"><h2 id="modal-title"></h2></header>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="tooltip" class="tooltip hidden"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/ui.js"></script>
+  <!-- vývojársky panel (cheaty) – otvára sa z menu pauzy -->
+  <script src="js/dev.js"></script>
+</body>
+</html>
